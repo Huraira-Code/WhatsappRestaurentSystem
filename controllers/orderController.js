@@ -8,7 +8,7 @@ import Item from "../models/itemModel.js";
 export const createOrder = async (req, res) => {
     try {
         const { orderItems } = req.body;
-
+        console.log(req.body)
         console.log("Received order items:", orderItems);
 
         // =========================
@@ -76,7 +76,7 @@ export const createOrder = async (req, res) => {
             let optionPrice = 0;
             let finalSelectedOption = null;
 
-           
+
             // =========================
             // PROCESS SELECTED OPTIONS
             // =========================
@@ -204,7 +204,11 @@ export const createOrder = async (req, res) => {
         // =========================
         // CREATE ORDER
         // =========================
+        console.log(req.body.generalInfo.name, req.body.generalInfo.note, req.body.generalInfo.address)
         const order = await Order.create({
+            name: req.body.generalInfo.name,
+            note: req.body.generalInfo.note,
+            address: req.body.generalInfo.address,
             orderItems: finalOrderItems,
             totalPrice,
         });

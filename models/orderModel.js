@@ -65,7 +65,13 @@ const orderSchema = new mongoose.Schema(
             required: true,
             min: 0,
         },
-
+        name: {
+            type: String,
+        },
+        address: {
+            type: String
+        },
+        note: { type: String },
         orderId: {
             type: String,
             required: true,
